@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>PixelForge — Pixel Animation Studio</title>
+<meta name="description" content="A complete offline pixel-art animation editor: draw, animate, and export sprite sheets, GIF, WebM and MP4.">
+<meta name="theme-color" content="#12141a">
+<link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIlBpeGVsRm9yZ2Ug4oCUIFBpeGVsIEFuaW1hdGlvbiBTdHVkaW8iLAogICJzaG9ydF9uYW1lIjogIlBpeGVsRm9yZ2UiLAogICJkZXNjcmlwdGlvbiI6ICJEcmF3LCBhbmltYXRlLCBhbmQgZXhwb3J0IHBpeGVsIGFydCBzcHJpdGVzIG9mZmxpbmUuIiwKICAic3RhcnRfdXJsIjogIi4vaW5kZXguaHRtbCIsCiAgInNjb3BlIjogIi4vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAib3JpZW50YXRpb24iOiAiYW55IiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMTIxNDFhIiwKICAidGhlbWVfY29sb3IiOiAiIzEyMTQxYSIsCiAgImljb25zIjogWwogICAgeyAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0EyTkNBMk5DSStDaUFnUEhKbFkzUWdkMmxrZEdnOUlqWTBJaUJvWldsbmFIUTlJalkwSWlCeWVEMGlNVElpSUdacGJHdzlJaU14TWpFME1XRWlMejRLSUNBOFp6NEtJQ0FnSUR4eVpXTjBJSGc5SWpFd0lpQjVQU0l4TUNJZ2QybGtkR2c5SWpFd0lpQm9aV2xuYUhROUlqRXdJaUJtYVd4c1BTSWpabVppTkRVMElpOCtDaUFnSUNBOGNtVmpkQ0I0UFNJeU1DSWdlVDBpTWpBaUlIZHBaSFJvUFNJeE1DSWdhR1ZwWjJoMFBTSXhNQ0lnWm1sc2JEMGlJMlptWWpRMU5DSXZQZ29nSUNBZ1BISmxZM1FnZUQwaU1UQWlJSGs5SWpNd0lpQjNhV1IwYUQwaU1UQWlJR2hsYVdkb2REMGlNVEFpSUdacGJHdzlJaU5tWm1JME5UUWlMejRLSUNBZ0lEeHlaV04wSUhnOUlqTXdJaUI1UFNJeE1DSWdkMmxrZEdnOUlqRXdJaUJvWldsbmFIUTlJakV3SWlCbWFXeHNQU0lqTldWak9HUTRJaTgrQ2lBZ0lDQThjbVZqZENCNFBTSTBNQ0lnZVQwaU1qQWlJSGRwWkhSb1BTSXhNQ0lnYUdWcFoyaDBQU0l4TUNJZ1ptbHNiRDBpSXpWbFl6aGtPQ0l2UGdvZ0lDQWdQSEpsWTNRZ2VEMGlNekFpSUhrOUlqTXdJaUIzYVdSMGFEMGlNVEFpSUdobGFXZG9kRDBpTVRBaUlHWnBiR3c5SWlNMVpXTTRaRGdpTHo0S0lDQWdJRHh5WldOMElIZzlJakl3SWlCNVBTSTBNQ0lnZDJsa2RHZzlJakV3SWlCb1pXbG5hSFE5SWpFd0lpQm1hV3hzUFNJalpUZzJNemRoSWk4K0NpQWdJQ0E4Y21WamRDQjRQU0kwTUNJZ2VUMGlOREFpSUhkcFpIUm9QU0l4TUNJZ2FHVnBaMmgwUFNJeE1DSWdabWxzYkQwaUkyVTROak0zWVNJdlBnb2dJQ0FnUEhKbFkzUWdlRDBpTVRBaUlIazlJalEySWlCM2FXUjBhRDBpTVRBaUlHaGxhV2RvZEQwaU1UQWlJR1pwYkd3OUlpTTNaV1E1T1dFaUx6NEtJQ0E4TDJjK0Nqd3ZjM1puUGdvPSIsICJzaXplcyI6ICJhbnkiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIiB9CiAgXQp9Cg==">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxMjE0MWEiLz4KICA8Zz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZmZiNDU0Ii8+CiAgICA8cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2ZmYjQ1NCIvPgogICAgPHJlY3QgeD0iMTAiIHk9IjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiNmZmI0NTQiLz4KICAgIDxyZWN0IHg9IjMwIiB5PSIxMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjNWVjOGQ4Ii8+CiAgICA8cmVjdCB4PSI0MCIgeT0iMjAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0iIzVlYzhkOCIvPgogICAgPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiM1ZWM4ZDgiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSI0MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTg2MzdhIi8+CiAgICA8cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U4NjM3YSIvPgogICAgPHJlY3QgeD0iMTAiIHk9IjQ2IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiM3ZWQ5OWEiLz4KICA8L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxMjE0MWEiLz4KICA8Zz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZmZiNDU0Ii8+CiAgICA8cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2ZmYjQ1NCIvPgogICAgPHJlY3QgeD0iMTAiIHk9IjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiNmZmI0NTQiLz4KICAgIDxyZWN0IHg9IjMwIiB5PSIxMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjNWVjOGQ4Ii8+CiAgICA8cmVjdCB4PSI0MCIgeT0iMjAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0iIzVlYzhkOCIvPgogICAgPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiM1ZWM4ZDgiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSI0MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTg2MzdhIi8+CiAgICA8cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2U4NjM3YSIvPgogICAgPHJlY3QgeD0iMTAiIHk9IjQ2IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiM3ZWQ5OWEiLz4KICA8L2c+Cjwvc3ZnPgo=">
+<style>
+/* ===================================================================
+   PixelForge — Design tokens
+   A tool built for a tool-maker: CRT-terminal amber against blue-black,
+   film-strip sprocket motif in the timeline, monospace numeric readouts.
+=================================================================== */
+:root{
+  --bg:            #12141a;
+  --bg-alt:        #0c0d11;
+  --panel:         #1a1d26;
+  --panel-2:       #20232e;
+  --panel-3:       #262a37;
+  --line:          #2c303d;
+  --line-soft:     #232631;
+  --text:          #e8e9ee;
+  --text-dim:      #9096a8;
+  --text-faint:    #5c6376;
+  --amber:         #ffb454;
+  --amber-dim:     #8a6a3a;
+  --cyan:          #5ec8d8;
+  --red:           #e8637a;
+  --green:         #7ed99a;
+  --radius:        7px;
+  --radius-sm:     4px;
+  --font-display:  'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --font-ui:       'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow-lg:     0 12px 32px rgba(0,0,0,.45);
+  --shadow-sm:     0 2px 8px rgba(0,0,0,.3);
+  --checker-a:     #2a2d38;
+  --checker-b:     #23252e;
+}
+html[data-theme="light"]{
+  --bg:            #f2f1ec;
+  --bg-alt:        #e8e6de;
+  --panel:         #ffffff;
+  --panel-2:       #f7f6f2;
+  --panel-3:       #ececE4;
+  --line:          #dcdad0;
+  --line-soft:     #e6e4da;
+  --text:          #1c1d20;
+  --text-dim:      #5c5f66;
+  --text-faint:    #9a9c9f;
+  --amber:         #c97b1a;
+  --amber-dim:     #e0b060;
+  --cyan:          #147d8f;
+  --red:           #c23a52;
+  --green:         #2f9e5f;
+  --checker-a:     #e2e0d6;
+  --checker-b:     #d5d3c8;
+  --shadow-lg:     0 12px 32px rgba(0,0,0,.12);
+  --shadow-sm:     0 2px 8px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-ui); font-size:14px;
+  overflow:hidden; -webkit-tap-highlight-color:transparent;
+  display:flex; flex-direction:column;
+}
+::selection{ background:var(--amber); color:#12141a; }
+button, input, select{ font-family:inherit; color:inherit; }
+button{ cursor:pointer; }
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:transparent; }
+::-webkit-scrollbar-thumb{ background:var(--panel-3); border-radius:6px; }
+::-webkit-scrollbar-thumb:hover{ background:var(--line); }
+
+.mono{ font-family:var(--font-display); letter-spacing:.02em; }
+.hidden{ display:none !important; }
+.sr-only{ position:absolute; width:1px;height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+/* ---------- Top bar ---------- */
+#topbar{
+  display:flex; align-items:center; gap:10px;
+  padding:8px 14px; background:var(--bg-alt);
+  border-bottom:1px solid var(--line); flex:0 0 auto;
+  z-index:50;
+}
+.brand{ display:flex; align-items:center; gap:8px; margin-right:6px; }
+.brand-mark{
+  width:22px; height:22px; flex:0 0 auto;
+  background:
+    linear-gradient(135deg, var(--amber) 0 25%, transparent 0 50%, var(--amber) 0 75%, transparent 0) ,
+    linear-gradient(45deg, var(--cyan) 0 25%, transparent 0 50%, var(--cyan) 0 75%, transparent 0);
+  background-size:11px 11px; border-radius:3px; box-shadow:var(--shadow-sm);
+}
+.brand-name{ font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:.04em; }
+.brand-name b{ color:var(--amber); }
+
+.menu-row{ display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.tbtn{
+  display:flex; align-items:center; gap:6px;
+  background:transparent; border:1px solid transparent; color:var(--text-dim);
+  padding:6px 10px; border-radius:var(--radius-sm); font-size:12.5px; white-space:nowrap;
+  transition:background .12s, color .12s, border-color .12s;
+}
+.tbtn:hover{ background:var(--panel-2); color:var(--text); }
+.tbtn.primary{ background:var(--amber); color:#1a1206; border-color:var(--amber); font-weight:600; }
+.tbtn.primary:hover{ filter:brightness(1.08); }
+.tbtn:disabled{ opacity:.35; cursor:not-allowed; }
+.tbtn svg{ width:14px; height:14px; flex:0 0 auto; }
+.sep{ width:1px; align-self:stretch; background:var(--line); margin:0 4px; }
+.spacer{ flex:1 1 auto; }
+
+.dropdown{ position:relative; }
+.dropdown-menu{
+  position:absolute; top:calc(100% + 6px); left:0; min-width:200px;
+  background:var(--panel-2); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow-lg); padding:6px; display:none; flex-direction:column; gap:2px; z-index:100;
+}
+.dropdown.open .dropdown-menu{ display:flex; }
+.dropdown-menu .tbtn{ width:100%; justify-content:flex-start; }
+.dropdown-menu .hint{ margin-left:auto; color:var(--text-faint); font-size:10.5px; }
+
+/* ---------- Layout ---------- */
+#app{ flex:1 1 auto; display:flex; min-height:0; }
+#toolrail{
+  flex:0 0 52px; background:var(--bg-alt); border-right:1px solid var(--line);
+  display:flex; flex-direction:column; align-items:center; padding:10px 0; gap:4px; overflow-y:auto;
+}
+.tool{
+  width:36px; height:36px; border-radius:var(--radius-sm); background:transparent; border:1px solid transparent;
+  display:flex; align-items:center; justify-content:center; color:var(--text-dim); position:relative;
+}
+.tool svg{ width:18px; height:18px; }
+.tool:hover{ background:var(--panel-2); color:var(--text); }
+.tool.active{ background:rgba(255,180,84,.14); color:var(--amber); border-color:var(--amber-dim); }
+.tool .kbd{
+  position:absolute; bottom:1px; right:2px; font-size:8px; color:var(--text-faint); font-family:var(--font-display);
+}
+.rail-sep{ width:26px; height:1px; background:var(--line); margin:6px 0; }
+
+#canvas-wrap{
+  flex:1 1 auto; position:relative; overflow:auto; background:var(--bg-alt);
+  display:flex; align-items:center; justify-content:center;
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size:24px 24px;
+}
+#stage{
+  position:relative; box-shadow:0 0 0 1px var(--line), var(--shadow-lg);
+  background:
+    linear-gradient(45deg, var(--checker-a) 25%, transparent 25%) 0 0/16px 16px,
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%) 0 0/16px 16px,
+    linear-gradient(45deg, transparent 75%, var(--checker-a) 75%) 0 0/16px 16px,
+    linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%) 0 0/16px 16px,
+    var(--checker-b);
+  background-position:0 0, 0 8px, 8px -8px, -8px 0px;
+}
+#onionCanvas, #gridCanvas, #drawCanvas, #cursorCanvas{
+  position:absolute; top:0; left:0; image-rendering:pixelated; image-rendering:crisp-edges;
+}
+#onionCanvas{ pointer-events:none; opacity:.5; }
+#gridCanvas{ pointer-events:none; }
+#cursorCanvas{ pointer-events:none; }
+
+/* floating zoom / coord readout */
+#stagefloat{
+  position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:10px; background:rgba(20,22,28,.85); backdrop-filter:blur(6px);
+  border:1px solid var(--line); padding:5px 10px; border-radius:20px; box-shadow:var(--shadow-sm);
+  font-family:var(--font-display); font-size:11.5px; color:var(--text-dim); z-index:20;
+}
+html[data-theme="light"] #stagefloat{ background:rgba(255,255,255,.85); }
+#stagefloat button{ background:none; border:none; color:var(--text-dim); width:20px; height:20px; border-radius:4px; }
+#stagefloat button:hover{ background:var(--panel-3); color:var(--text); }
+#zoomVal{ min-width:42px; text-align:center; color:var(--amber); }
+
+/* ---------- Right panel ---------- */
+#rightpanel{
+  flex:0 0 254px; background:var(--bg-alt); border-left:1px solid var(--line);
+  display:flex; flex-direction:column; overflow-y:auto;
+}
+.panel-section{ border-bottom:1px solid var(--line); padding:12px 14px; }
+.panel-title{
+  font-family:var(--font-display); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--text-faint); margin:0 0 10px; display:flex; align-items:center; justify-content:space-between;
+}
+.row{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.row:last-child{ margin-bottom:0; }
+.row label{ color:var(--text-dim); font-size:12px; flex:0 0 auto; }
+.num{
+  background:var(--panel-2); border:1px solid var(--line); border-radius:var(--radius-sm); color:var(--text);
+  padding:5px 7px; width:100%; font-family:var(--font-display); font-size:12px;
+}
+.num:focus{ outline:none; border-color:var(--amber); }
+select.num{ appearance:none; }
+input[type=range]{ width:100%; accent-color:var(--amber); }
+
+/* palette */
+#swatches{ display:grid; grid-template-columns:repeat(8, 1fr); gap:6px; margin-bottom:10px; }
+.swatch{
+  aspect-ratio:1; border-radius:5px; border:1px solid rgba(255,255,255,.08); position:relative;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);
+}
+.swatch.active{ box-shadow:0 0 0 2px var(--bg-alt), 0 0 0 3px var(--amber); }
+.color-main{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.color-preview{
+  width:44px; height:44px; border-radius:8px; border:2px solid var(--line); flex:0 0 auto;
+  background-image:
+    linear-gradient(45deg, var(--checker-a) 25%, transparent 25%) 0 0/8px 8px,
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%) 0 0/8px 8px,
+    linear-gradient(45deg, transparent 75%, var(--checker-a) 75%) 0 0/8px 8px,
+    linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%) 0 0/8px 8px, var(--checker-b);
+  position:relative; overflow:hidden; cursor:pointer;
+}
+.color-preview::after{ content:''; position:absolute; inset:0; background:var(--current-color, #ffb454); }
+#hexInput{ flex:1 1 auto; }
+#recentColors{ display:flex; gap:5px; flex-wrap:wrap; }
+#recentColors .swatch{ width:18px; height:18px; }
+
+/* live preview */
+#previewBox{
+  width:100%; aspect-ratio:1; border-radius:8px; border:1px solid var(--line); overflow:hidden;
+  display:flex; align-items:center; justify-content:center; background:var(--panel-2); margin-bottom:8px;
+  background-image:
+    linear-gradient(45deg, var(--checker-a) 25%, transparent 25%) 0 0/10px 10px,
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%) 0 0/10px 10px,
+    linear-gradient(45deg, transparent 75%, var(--checker-a) 75%) 0 0/10px 10px,
+    linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%) 0 0/10px 10px, var(--checker-b);
+}
+#previewCanvas{ image-rendering:pixelated; max-width:100%; max-height:100%; }
+
+.toggle-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.toggle-row:last-child{ margin-bottom:0; }
+.switch{ position:relative; width:34px; height:19px; flex:0 0 auto; }
+.switch input{ opacity:0; width:0; height:0; }
+.switch .slider{
+  position:absolute; inset:0; background:var(--panel-3); border-radius:20px; transition:.15s; border:1px solid var(--line);
+}
+.switch .slider::before{
+  content:''; position:absolute; width:13px; height:13px; left:2px; top:2px; background:var(--text-dim);
+  border-radius:50%; transition:.15s;
+}
+.switch input:checked + .slider{ background:rgba(255,180,84,.25); border-color:var(--amber-dim); }
+.switch input:checked + .slider::before{ transform:translateX(15px); background:var(--amber); }
+
+/* ---------- Bottom timeline ---------- */
+#timeline{
+  flex:0 0 auto; background:var(--bg-alt); border-top:1px solid var(--line);
+  display:flex; flex-direction:column;
+}
+#playbar{
+  display:flex; align-items:center; gap:8px; padding:7px 12px; border-bottom:1px solid var(--line-soft);
+}
+.play-btn{
+  width:30px; height:30px; border-radius:50%; background:var(--amber); border:none; color:#1a1206;
+  display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+}
+.play-btn svg{ width:14px; height:14px; }
+#framesStrip{
+  display:flex; align-items:stretch; gap:8px; padding:10px 12px; overflow-x:auto; min-height:96px;
+}
+.frame-cell{
+  flex:0 0 auto; width:64px; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:grab; position:relative;
+}
+.frame-thumb{
+  width:64px; height:64px; border-radius:6px; border:2px solid var(--line); position:relative; overflow:hidden;
+  background-image:
+    linear-gradient(45deg, var(--checker-a) 25%, transparent 25%) 0 0/8px 8px,
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%) 0 0/8px 8px,
+    linear-gradient(45deg, transparent 75%, var(--checker-a) 75%) 0 0/8px 8px,
+    linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%) 0 0/8px 8px, var(--checker-b);
+}
+.frame-thumb::before, .frame-thumb::after{
+  content:''; position:absolute; left:0; right:0; height:5px;
+  background-image:radial-gradient(circle, var(--bg-alt) 1.4px, transparent 1.6px);
+  background-size:8px 5px; background-repeat:repeat-x; z-index:2;
+}
+.frame-thumb::before{ top:0; } .frame-thumb::after{ bottom:0; }
+.frame-thumb canvas{ position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; }
+.frame-cell.active .frame-thumb{ border-color:var(--amber); box-shadow:0 0 0 1px var(--amber); }
+.frame-cell.dragover .frame-thumb{ border-color:var(--cyan); }
+.frame-label{ font-family:var(--font-display); font-size:10px; color:var(--text-faint); display:flex; align-items:center; gap:4px; }
+.frame-del{
+  position:absolute; top:-6px; right:-6px; width:16px; height:16px; border-radius:50%; background:var(--red);
+  color:#fff; border:2px solid var(--bg-alt); font-size:10px; line-height:1; display:none; align-items:center; justify-content:center; z-index:3;
+}
+.frame-cell:hover .frame-del{ display:flex; }
+.add-frame{
+  flex:0 0 auto; width:64px; height:64px; border-radius:6px; border:2px dashed var(--line); color:var(--text-faint);
+  display:flex; align-items:center; justify-content:center; align-self:flex-end; margin-bottom:18px;
+}
+.add-frame:hover{ border-color:var(--amber); color:var(--amber); }
+
+/* ---------- Toast / modal ---------- */
+#toastWrap{ position:fixed; bottom:16px; right:16px; display:flex; flex-direction:column; gap:8px; z-index:9999; }
+.toast{
+  background:var(--panel-2); border:1px solid var(--line); border-left:3px solid var(--amber); color:var(--text);
+  padding:10px 14px; border-radius:var(--radius-sm); box-shadow:var(--shadow-lg); font-size:12.5px; max-width:320px;
+  animation:slidein .18s ease-out;
+}
+.toast.err{ border-left-color:var(--red); }
+.toast.ok{ border-left-color:var(--green); }
+@keyframes slidein{ from{ transform:translateX(16px); opacity:0; } to{ transform:translateX(0); opacity:1; } }
+
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(6,7,10,.6); backdrop-filter:blur(2px);
+  display:flex; align-items:center; justify-content:center; z-index:1000;
+}
+.modal{
+  background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; width:340px;
+  box-shadow:var(--shadow-lg);
+}
+.modal h3{ margin:0 0 14px; font-family:var(--font-display); font-size:14px; letter-spacing:.04em; }
+.modal .row label{ width:90px; }
+.modal-actions{ display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+
+/* export progress */
+#exportOverlay{
+  position:fixed; inset:0; background:rgba(6,7,10,.75); display:flex; align-items:center; justify-content:center; z-index:1200;
+}
+.export-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:24px; width:300px; text-align:center;
+}
+.export-card .spin{
+  width:34px; height:34px; border-radius:50%; border:3px solid var(--panel-3); border-top-color:var(--amber);
+  margin:0 auto 14px; animation:spin .8s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.export-bar{ height:5px; background:var(--panel-3); border-radius:4px; overflow:hidden; margin-top:12px; }
+.export-bar-fill{ height:100%; background:var(--amber); width:0%; transition:width .15s; }
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  #rightpanel{ position:fixed; right:0; top:44px; bottom:0; transform:translateX(100%); transition:transform .2s; box-shadow:var(--shadow-lg); z-index:200; }
+  #rightpanel.open{ transform:translateX(0); }
+  .brand-name span{ display:none; }
+  #toolrail{ flex-basis:46px; }
+  .menu-row .label-text{ display:none; }
+}
+@media (max-width:600px){
+  #framesStrip{ min-height:80px; }
+  .frame-cell, .frame-thumb, .add-frame{ width:52px; height:52px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header id="topbar">
+  <div class="brand"><div class="brand-mark"></div><div class="brand-name"><b>Pixel</b><span>Forge</span></div></div>
+
+  <div class="menu-row">
+    <div class="dropdown" id="fileMenu">
+      <button class="tbtn" data-menu-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h9l5 5v11H4z"/><path d="M13 4v5h5"/></svg><span class="label-text">File</span></button>
+      <div class="dropdown-menu">
+        <button class="tbtn" id="btnNew">New project<span class="hint">Ctrl+N</span></button>
+        <button class="tbtn" id="btnSaveProj">Save project (.pxf)<span class="hint">Ctrl+S</span></button>
+        <button class="tbtn" id="btnLoadProj">Open project…</button>
+        <input type="file" id="fileLoadProj" accept=".pxf,.json" class="hidden">
+      </div>
+    </div>
+
+    <div class="dropdown" id="exportMenu">
+      <button class="tbtn" data-menu-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13"/><path d="M7 9l5-5 5 5"/><path d="M4 21h16"/></svg><span class="label-text">Export</span></button>
+      <div class="dropdown-menu">
+        <button class="tbtn" id="expPNG">PNG sprite sheet</button>
+        <button class="tbtn" id="expGIF">Animated GIF</button>
+        <button class="tbtn" id="expWEBM">Video — WebM</button>
+        <button class="tbtn" id="expMP4">Video — MP4</button>
+      </div>
+    </div>
+
+    <button class="tbtn" id="btnUndo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 016 6v0a6 6 0 01-6 6H8"/></svg></button>
+    <button class="tbtn" id="btnRedo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 00-6 6v0a6 6 0 006 6h6"/></svg></button>
+
+    <div class="sep"></div>
+    <button class="tbtn" id="btnGrid" title="Toggle pixel grid">Grid</button>
+    <button class="tbtn" id="btnOnion" title="Toggle onion skin">Onion</button>
+  </div>
+
+  <div class="spacer"></div>
+  <span id="autosaveInd" class="mono" style="font-size:10.5px;color:var(--text-faint);">Autosaved</span>
+  <button class="tbtn" id="btnTheme" title="Toggle theme">
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 000 18 9 9 0 000-18z"/><path d="M12 3v18"/></svg>
+  </button>
+  <button class="tbtn" id="btnPanelToggle" title="Panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+</header>
+
+<!-- ============ MAIN APP ============ -->
+<div id="app">
+
+  <!-- Tool rail -->
+  <nav id="toolrail">
+    <button class="tool active" data-tool="pencil" title="Pencil (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span class="kbd">P</span></button>
+    <button class="tool" data-tool="eraser" title="Eraser (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13l-8 8H6l-4-4 10-10z"/><path d="M14 5l5 5"/><path d="M9 21h9"/></svg><span class="kbd">E</span></button>
+    <button class="tool" data-tool="fill" title="Fill bucket (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 11l-7-7-8 8 7 7z"/><path d="M5 12l7 7 8-8"/><circle cx="19" cy="17" r="2"/></svg><span class="kbd">F</span></button>
+    <button class="tool" data-tool="line" title="Line (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19L19 5"/></svg><span class="kbd">L</span></button>
+    <button class="tool" data-tool="rect" title="Rectangle (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="1"/></svg><span class="kbd">R</span></button>
+    <button class="tool" data-tool="ellipse" title="Ellipse (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="9" ry="6"/></svg><span class="kbd">O</span></button>
+    <button class="tool" data-tool="eyedrop" title="Eyedropper (I)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 7l6 6"/><path d="M4 20l3-1 9-9-2-2-9 9z"/><path d="M15 4l5 5"/></svg><span class="kbd">I</span></button>
+    <button class="tool" data-tool="pan" title="Pan (Space/H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10"/><path d="M6 6l6-4 6 4"/><path d="M5 13v3a7 7 0 007 7h0a7 7 0 007-7v-5"/></svg><span class="kbd">H</span></button>
+    <div class="rail-sep"></div>
+    <button class="tool" id="btnMirrorX" title="Mirror horizontal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M6 8l-3 4 3 4"/><path d="M18 8l3 4-3 4"/></svg></button>
+  </nav>
+
+  <!-- Canvas stage -->
+  <main id="canvas-wrap">
+    <div id="stage">
+      <canvas id="onionCanvas"></canvas>
+      <canvas id="drawCanvas"></canvas>
+      <canvas id="gridCanvas"></canvas>
+      <canvas id="cursorCanvas"></canvas>
+    </div>
+    <div id="stagefloat">
+      <button id="zoomOut">−</button>
+      <span id="zoomVal" class="mono">800%</span>
+      <button id="zoomIn">+</button>
+      <span class="sep" style="height:14px;width:1px;background:var(--line);"></span>
+      <button id="zoomFit" title="Fit to screen"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3"/><path d="M16 3h3a2 2 0 012 2v3"/><path d="M8 21H5a2 2 0 01-2-2v-3"/><path d="M16 21h3a2 2 0 002-2v-3"/></svg></button>
+      <span id="coordVal" class="mono" style="color:var(--text-faint);">0,0</span>
+    </div>
+  </main>
+
+  <!-- Right panel -->
+  <aside id="rightpanel">
+    <section class="panel-section">
+      <div class="panel-title">Canvas</div>
+      <div class="row"><label style="width:52px;">Width</label><input class="num" type="number" id="gridW" min="4" max="512" value="32"></div>
+      <div class="row"><label style="width:52px;">Height</label><input class="num" type="number" id="gridH" min="4" max="512" value="32"></div>
+      <div class="row"><button class="tbtn" id="applyGridSize" style="width:100%;justify-content:center;background:var(--panel-2);border:1px solid var(--line);">Resize canvas</button></div>
+    </section>
+
+    <section class="panel-section">
+      <div class="panel-title">Color</div>
+      <div class="color-main">
+        <div class="color-preview" id="colorPreview"></div>
+        <input class="num" id="hexInput" value="#FFB454" maxlength="7">
+      </div>
+      <input type="color" id="nativeColor" class="hidden">
+      <div id="swatches"></div>
+      <div class="row" style="margin-bottom:6px;"><label style="width:52px;">Opacity</label><input type="range" id="opacityRange" min="1" max="100" value="100"></div>
+      <div class="row" style="margin-bottom:6px;"><label style="width:52px;">Size</label><input type="range" id="brushSize" min="1" max="12" value="1"></div>
+      <div class="panel-title" style="margin:10px 0 6px;">Recent</div>
+      <div id="recentColors"></div>
+    </section>
+
+    <section class="panel-section">
+      <div class="panel-title">Preview</div>
+      <div id="previewBox"><canvas id="previewCanvas"></canvas></div>
+      <div class="row"><label style="width:52px;">FPS</label><input class="num" type="number" id="fpsInput" min="1" max="60" value="12"></div>
+      <div class="toggle-row"><label>Loop</label><label class="switch"><input type="checkbox" id="loopToggle" checked><span class="slider"></span></label></div>
+      <div class="toggle-row"><label>Onion skin</label><label class="switch"><input type="checkbox" id="onionToggle"><span class="slider"></span></label></div>
+      <div class="toggle-row"><label>Pixel grid</label><label class="switch"><input type="checkbox" id="gridToggle"><span class="slider"></span></label></div>
+    </section>
+
+    <section class="panel-section" style="border-bottom:none;">
+      <div class="panel-title">Project</div>
+      <div class="row"><label style="width:52px;">Name</label><input class="num" id="projName" value="untitled"></div>
+      <div class="row" style="color:var(--text-faint);font-size:11px;">
+        <span id="statsLine">32×32 · 1 frame</span>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<!-- ============ TIMELINE ============ -->
+<footer id="timeline">
+  <div id="playbar">
+    <button class="play-btn" id="btnPlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="tbtn" id="btnDupFrame" title="Duplicate frame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M4 16V5a1 1 0 011-1h11"/></svg></button>
+    <button class="tbtn" id="btnDelFrame" title="Delete frame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button>
+    <div class="sep"></div>
+    <span class="mono" id="frameCounter" style="font-size:11.5px;color:var(--text-dim);">Frame 1 / 1</span>
+    <div class="spacer"></div>
+    <span class="mono" id="playFps" style="font-size:11px;color:var(--text-faint);">12 FPS</span>
+  </div>
+  <div id="framesStrip"></div>
+</footer>
+
+<div id="toastWrap"></div>
+
+<script>
+/* ===================================================================
+   PixelForge — app.js
+   Vanilla-JS pixel animation editor. Single global `App` namespace.
+=================================================================== */
+(() => {
+"use strict";
+
+/* ---------------------------------------------------------------
+   0. Small DOM helpers
+--------------------------------------------------------------- */
+const $  = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+function toast(msg, kind=""){
+  const wrap = $("#toastWrap");
+  const el = document.createElement("div");
+  el.className = "toast" + (kind ? " " + kind : "");
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transition="opacity .25s"; setTimeout(()=>el.remove(),250); }, 3200);
+}
+
+/* ---------------------------------------------------------------
+   1. State
+--------------------------------------------------------------- */
+const state = {
+  w: 32, h: 32,
+  frames: [],            // [{ data: Uint8ClampedArray(w*h*4) }]
+  currentFrame: 0,
+  tool: "pencil",
+  color: [255,180,84,255],
+  opacity: 100,
+  brushSize: 1,
+  mirrorX: false,
+  zoom: 8,
+  showGrid: false,
+  onion: false,
+  playing: false,
+  loop: true,
+  fps: 12,
+  recent: [],
+  projectName: "untitled",
+  pan: { x:0, y:0 },
+};
+
+const history = { stack: [], redo: [], MAX: 40 };
+
+function newFrameData(w,h){ return new Uint8ClampedArray(w*h*4); }
+
+function makeBlankFrame(w,h){ return { data: newFrameData(w,h) }; }
+
+function cloneFrameData(data){ return new Uint8ClampedArray(data); }
+
+/* ---------------------------------------------------------------
+   2. Canvas refs
+--------------------------------------------------------------- */
+const stage       = $("#stage");
+const onionCanvas = $("#onionCanvas");
+const drawCanvas  = $("#drawCanvas");
+const gridCanvas  = $("#gridCanvas");
+const cursorCanvas= $("#cursorCanvas");
+const previewCanvas = $("#previewCanvas");
+
+const drawCtx   = drawCanvas.getContext("2d");
+const onionCtx  = onionCanvas.getContext("2d");
+const gridCtx   = gridCanvas.getContext("2d");
+const cursorCtx = cursorCanvas.getContext("2d");
+const previewCtx= previewCanvas.getContext("2d");
+[drawCtx, onionCtx, previewCtx].forEach(c => c.imageSmoothingEnabled = false);
+
+/* Scratch canvas used for image import/export & flood work */
+const scratch = document.createElement("canvas");
+const scratchCtx = scratch.getContext("2d");
+
+/* ---------------------------------------------------------------
+   3. Init project
+--------------------------------------------------------------- */
+function initProject(w,h, frames){
+  state.w = w; state.h = h;
+  state.frames = frames && frames.length ? frames : [makeBlankFrame(w,h)];
+  state.currentFrame = 0;
+  history.stack = []; history.redo = [];
+  layoutStage();
+  redrawAll();
+  rebuildFramesStrip();
+  updateStats();
+}
+
+function layoutStage(){
+  const w = state.w, h = state.h, z = state.zoom;
+  stage.style.width  = (w*z) + "px";
+  stage.style.height = (h*z) + "px";
+
+  drawCanvas.width = w; drawCanvas.height = h;
+  onionCanvas.width = w; onionCanvas.height = h;
+  drawCanvas.style.width = onionCanvas.style.width = (w*z)+"px";
+  drawCanvas.style.height = onionCanvas.style.height = (h*z)+"px";
+
+  gridCanvas.width = w*z; gridCanvas.height = h*z;
+  cursorCanvas.width = w*z; cursorCanvas.height = h*z;
+  gridCanvas.style.width = cursorCanvas.style.width = (w*z)+"px";
+  gridCanvas.style.height = cursorCanvas.style.height = (h*z)+"px";
+
+  $("#zoomVal").textContent = (z*100) + "%";
+  drawGridOverlay();
+}
+
+/* ---------------------------------------------------------------
+   4. Rendering
+--------------------------------------------------------------- */
+function currentFrame(){ return state.frames[state.currentFrame]; }
+
+function redrawDraw(){
+  const f = currentFrame();
+  const img = new ImageData(f.data, state.w, state.h);
+  drawCtx.putImageData(img, 0, 0);
+}
+
+function redrawOnion(){
+  onionCtx.clearRect(0,0,state.w,state.h);
+  if(!state.onion || state.frames.length < 2) return;
+  const w=state.w, h=state.h;
+  const idx = state.currentFrame;
+  const prev = state.frames[idx-1];
+  const next = state.frames[idx+1];
+  if(prev){
+    tintDraw(prev.data, w, h, [90,200,216], 0.35);
+  }
+  if(next){
+    tintDraw(next.data, w, h, [232,99,122], 0.25);
+  }
+}
+function tintDraw(data, w, h, tint, alpha){
+  scratch.width = w; scratch.height = h;
+  const out = new Uint8ClampedArray(data.length);
+  for(let i=0;i<data.length;i+=4){
+    const a = data[i+3];
+    if(a===0) continue;
+    out[i]=tint[0]; out[i+1]=tint[1]; out[i+2]=tint[2]; out[i+3]= a * alpha;
+  }
+  scratchCtx.putImageData(new ImageData(out,w,h),0,0);
+  onionCtx.drawImage(scratch,0,0);
+}
+
+function drawGridOverlay(){
+  gridCtx.clearRect(0,0,gridCanvas.width, gridCanvas.height);
+  if(!state.showGrid) return;
+  const z = state.zoom;
+  if(z < 4) return;
+  gridCtx.strokeStyle = "rgba(128,132,145,0.35)";
+  gridCtx.lineWidth = 1;
+  gridCtx.beginPath();
+  for(let x=0;x<=state.w;x++){ gridCtx.moveTo(x*z+.5,0); gridCtx.lineTo(x*z+.5, state.h*z); }
+  for(let y=0;y<=state.h;y++){ gridCtx.moveTo(0,y*z+.5); gridCtx.lineTo(state.w*z, y*z+.5); }
+  gridCtx.stroke();
+}
+
+function redrawAll(){
+  redrawDraw();
+  redrawOnion();
+  redrawPreviewStatic();
+}
+
+function updateStats(){
+  $("#statsLine").textContent = `${state.w}×${state.h} · ${state.frames.length} frame${state.frames.length>1?"s":""}`;
+  $("#frameCounter").textContent = `Frame ${state.currentFrame+1} / ${state.frames.length}`;
+  $("#playFps").textContent = `${state.fps} FPS`;
+}
+
+/* ---------------------------------------------------------------
+   5. Pixel ops
+--------------------------------------------------------------- */
+function idx(x,y,w){ return (y*w+x)*4; }
+
+function blendPixel(data, i, rgba){
+  const [r,g,b,a] = rgba;
+  if(a >= 255){ data[i]=r; data[i+1]=g; data[i+2]=b; data[i+3]=255; return; }
+  const srcA = a/255;
+  const dstA = data[i+3]/255;
+  const outA = srcA + dstA*(1-srcA);
+  if(outA <= 0){ data[i]=data[i+1]=data[i+2]=data[i+3]=0; return; }
+  data[i]   = (r*srcA + data[i]*dstA*(1-srcA)) / outA;
+  data[i+1] = (g*srcA + data[i+1]*dstA*(1-srcA)) / outA;
+  data[i+2] = (b*srcA + data[i+2]*dstA*(1-srcA)) / outA;
+  data[i+3] = outA*255;
+}
+
+function setPixelRaw(data,w,h,x,y,rgba,erase){
+  if(x<0||y<0||x>=w||y>=h) return;
+  const i = idx(x,y,w);
+  if(erase){ data[i]=0;data[i+1]=0;data[i+2]=0;data[i+3]=0; return; }
+  blendPixel(data,i,rgba);
+}
+
+function stampBrush(data,w,h,cx,cy,size,rgba,erase){
+  const r = Math.floor(size/2);
+  if(size<=1){ setPixelRaw(data,w,h,cx,cy,rgba,erase); return; }
+  for(let dy=-r; dy<size-r; dy++){
+    for(let dx=-r; dx<size-r; dx++){
+      setPixelRaw(data,w,h,cx+dx,cy+dy,rgba,erase);
+    }
+  }
+  if(state.mirrorX){
+    const mx = w-1-cx;
+    for(let dy=-r; dy<size-r; dy++){
+      for(let dx=-r; dx<size-r; dx++){
+        setPixelRaw(data,w,h,mx-dx,cy+dy,rgba,erase);
+      }
+    }
+  }
+}
+
+function lineCells(x0,y0,x1,y1){
+  const pts=[];
+  let dx=Math.abs(x1-x0), dy=Math.abs(y1-y0);
+  let sx = x0<x1?1:-1, sy = y0<y1?1:-1;
+  let err = dx-dy;
+  let x=x0,y=y0;
+  while(true){
+    pts.push([x,y]);
+    if(x===x1 && y===y1) break;
+    const e2 = 2*err;
+    if(e2 > -dy){ err -= dy; x += sx; }
+    if(e2 < dx){ err += dx; y += sy; }
+  }
+  return pts;
+}
+
+function rectCells(x0,y0,x1,y1,filled){
+  const pts=[];
+  const xa=Math.min(x0,x1), xb=Math.max(x0,x1);
+  const ya=Math.min(y0,y1), yb=Math.max(y0,y1);
+  if(filled){
+    for(let y=ya;y<=yb;y++) for(let x=xa;x<=xb;x++) pts.push([x,y]);
+  }else{
+    for(let x=xa;x<=xb;x++){ pts.push([x,ya]); pts.push([x,yb]); }
+    for(let y=ya;y<=yb;y++){ pts.push([xa,y]); pts.push([xb,y]); }
+  }
+  return pts;
+}
+
+function ellipseCells(x0,y0,x1,y1,filled){
+  const pts=[];
+  const cx=(x0+x1)/2, cy=(y0+y1)/2;
+  const rx=Math.abs(x1-x0)/2, ry=Math.abs(y1-y0)/2;
+  if(rx<0.5 || ry<0.5){ pts.push([Math.round(cx),Math.round(cy)]); return pts; }
+  const steps = Math.max(24, Math.round((rx+ry)*4));
+  const seen = new Set();
+  for(let i=0;i<steps;i++){
+    const t = (i/steps)*Math.PI*2;
+    const px = Math.round(cx + rx*Math.cos(t));
+    const py = Math.round(cy + ry*Math.sin(t));
+    const key = px+","+py;
+    if(!seen.has(key)){ seen.add(key); pts.push([px,py]); }
+  }
+  if(filled){
+    const minY=Math.floor(cy-ry), maxY=Math.ceil(cy+ry);
+    for(let y=minY;y<=maxY;y++){
+      const rowXs = pts.filter(p=>p[1]===y).map(p=>p[0]);
+      if(rowXs.length){
+        const a=Math.min(...rowXs), b=Math.max(...rowXs);
+        for(let x=a;x<=b;x++) pts.push([x,y]);
+      }
+    }
+  }
+  return pts;
+}
+
+function floodFill(data,w,h,sx,sy,rgba){
+  sx=Math.floor(sx); sy=Math.floor(sy);
+  if(sx<0||sy<0||sx>=w||sy>=h) return;
+  const si = idx(sx,sy,w);
+  const target = [data[si],data[si+1],data[si+2],data[si+3]];
+  if(target[0]===rgba[0]&&target[1]===rgba[1]&&target[2]===rgba[2]&&target[3]===rgba[3]) return;
+  const match = (i) => data[i]===target[0]&&data[i+1]===target[1]&&data[i+2]===target[2]&&data[i+3]===target[3];
+  const stack=[[sx,sy]];
+  const visited = new Uint8Array(w*h);
+  while(stack.length){
+    const [x,y] = stack.pop();
+    if(x<0||y<0||x>=w||y>=h) continue;
+    const p = y*w+x;
+    if(visited[p]) continue;
+    const i = p*4;
+    if(!match(i)) continue;
+    visited[p]=1;
+    data[i]=rgba[0];data[i+1]=rgba[1];data[i+2]=rgba[2];data[i+3]=rgba[3];
+    stack.push([x+1,y]);stack.push([x-1,y]);stack.push([x,y+1]);stack.push([x,y-1]);
+  }
+}
+
+/* ---------------------------------------------------------------
+   6. Undo / redo
+--------------------------------------------------------------- */
+function pushHistory(){
+  history.stack.push({ frame: state.currentFrame, data: cloneFrameData(currentFrame().data) });
+  if(history.stack.length > history.MAX) history.stack.shift();
+  history.redo.length = 0;
+  updateUndoBtns();
+}
+function undo(){
+  if(!history.stack.length) return;
+  const entry = history.stack.pop();
+  history.redo.push({ frame: entry.frame, data: cloneFrameData(state.frames[entry.frame].data) });
+  state.frames[entry.frame].data = entry.data;
+  state.currentFrame = entry.frame;
+  redrawAll(); rebuildFramesStrip(); updateStats(); updateUndoBtns();
+  scheduleAutosave();
+}
+function redo(){
+  if(!history.redo.length) return;
+  const entry = history.redo.pop();
+  history.stack.push({ frame: entry.frame, data: cloneFrameData(state.frames[entry.frame].data) });
+  state.frames[entry.frame].data = entry.data;
+  state.currentFrame = entry.frame;
+  redrawAll(); rebuildFramesStrip(); updateStats(); updateUndoBtns();
+  scheduleAutosave();
+}
+function updateUndoBtns(){
+  $("#btnUndo").disabled = !history.stack.length;
+  $("#btnRedo").disabled = !history.redo.length;
+}
+
+/* ---------------------------------------------------------------
+   7. Pointer / drawing interaction
+--------------------------------------------------------------- */
+let dragging = false;
+let shapeStart = null;
+let lastCell = null;
+let panDragging = false;
+let panLast = null;
+
+function cellFromEvent(e){
+  const rect = drawCanvas.getBoundingClientRect();
+  const cx = (e.clientX - rect.left) / state.zoom;
+  const cy = (e.clientY - rect.top) / state.zoom;
+  return [Math.floor(cx), Math.floor(cy)];
+}
+
+function currentRGBA(){
+  const a = Math.round(255 * (state.opacity/100));
+  return [state.color[0], state.color[1], state.color[2], a];
+}
+
+function pointerDown(e){
+  if(state.tool === "pan" || e.button===1 || spaceHeld){
+    panDragging = true; panLast=[e.clientX,e.clientY];
+    return;
+  }
+  if(e.button !== 0) return;
+  const [x,y] = cellFromEvent(e);
+  if(x<0||y<0||x>=state.w||y>=state.h) return;
+  drawCanvas.setPointerCapture(e.pointerId);
+  dragging = true;
+  const data = currentFrame().data;
+
+  if(state.tool === "eyedrop"){
+    const i = idx(x,y,state.w);
+    if(data[i+3]>0){
+      setColor([data[i],data[i+1],data[i+2]]);
+    }
+    dragging = false;
+    return;
+  }
+
+  pushHistory();
+
+  if(state.tool === "pencil" || state.tool === "eraser"){
+    stampBrush(data, state.w, state.h, x, y, state.brushSize, currentRGBA(), state.tool==="eraser");
+    lastCell = [x,y];
+    redrawDraw();
+  } else if(state.tool === "fill"){
+    floodFill(data, state.w, state.h, x, y, currentRGBA());
+    redrawDraw();
+  } else if(state.tool === "line" || state.tool === "rect" || state.tool === "ellipse"){
+    shapeStart = [x,y];
+  }
+}
+
+function pointerMove(e){
+  if(panDragging && panLast){
+    const dx = e.clientX-panLast[0], dy = e.clientY-panLast[1];
+    $("#canvas-wrap").scrollLeft -= dx;
+    $("#canvas-wrap").scrollTop  -= dy;
+    panLast = [e.clientX,e.clientY];
+    return;
+  }
+  const [x,y] = cellFromEvent(e);
+  $("#coordVal").textContent = (x>=0&&y>=0&&x<state.w&&y<state.h) ? `${x},${y}` : "—";
+  drawHoverCursor(x,y);
+
+  if(!dragging) return;
+  const data = currentFrame().data;
+
+  if(state.tool === "pencil" || state.tool === "eraser"){
+    if(lastCell){
+      const pts = lineCells(lastCell[0],lastCell[1],x,y);
+      for(const [px,py] of pts) stampBrush(data, state.w, state.h, px, py, state.brushSize, currentRGBA(), state.tool==="eraser");
+    }
+    lastCell = [x,y];
+    redrawDraw();
+  } else if(shapeStart){
+    previewShape(shapeStart[0], shapeStart[1], x, y);
+  }
+}
+
+function pointerUp(e){
+  if(panDragging){ panDragging=false; panLast=null; return; }
+  if(!dragging) return;
+  dragging = false;
+  const data = currentFrame().data;
+
+  if(shapeStart){
+    const [x,y] = cellFromEvent(e);
+    let pts;
+    if(state.tool==="line") pts = lineCells(shapeStart[0],shapeStart[1],x,y);
+    else if(state.tool==="rect") pts = rectCells(shapeStart[0],shapeStart[1],x,y,e.shiftKey);
+    else pts = ellipseCells(shapeStart[0],shapeStart[1],x,y,e.shiftKey);
+    for(const [px,py] of pts) stampBrush(data, state.w, state.h, px, py, state.brushSize, currentRGBA(), state.tool==="eraser");
+    shapeStart = null;
+    cursorCtx.clearRect(0,0,cursorCanvas.width,cursorCanvas.height);
+    redrawDraw();
+  }
+  lastCell = null;
+  rebuildFrameThumb(state.currentFrame);
+  redrawPreviewStatic();
+  scheduleAutosave();
+}
+
+function previewShape(x0,y0,x1,y1){
+  cursorCtx.clearRect(0,0,cursorCanvas.width,cursorCanvas.height);
+  let pts;
+  if(state.tool==="line") pts = lineCells(x0,y0,x1,y1);
+  else if(state.tool==="rect") pts = rectCells(x0,y0,x1,y1,false);
+  else pts = ellipseCells(x0,y0,x1,y1,false);
+  const z = state.zoom;
+  cursorCtx.fillStyle = "rgba(255,180,84,0.85)";
+  for(const [x,y] of pts){
+    if(x<0||y<0||x>=state.w||y>=state.h) continue;
+    cursorCtx.fillRect(x*z,y*z,z,z);
+  }
+}
+
+function drawHoverCursor(x,y){
+  if(shapeStart) return;
+  cursorCtx.clearRect(0,0,cursorCanvas.width,cursorCanvas.height);
+  if(x<0||y<0||x>=state.w||y>=state.h) return;
+  const z = state.zoom;
+  cursorCtx.strokeStyle = "rgba(255,255,255,0.9)";
+  cursorCtx.lineWidth = 1;
+  const r = Math.floor(state.brushSize/2);
+  const size = state.brushSize;
+  cursorCtx.strokeRect((x-r)*z+.5,(y-r)*z+.5,size*z-1,size*z-1);
+}
+
+drawCanvas.addEventListener("pointerdown", pointerDown);
+window.addEventListener("pointermove", pointerMove);
+window.addEventListener("pointerup", pointerUp);
+drawCanvas.addEventListener("pointerleave", ()=>{ cursorCtx.clearRect(0,0,cursorCanvas.width,cursorCanvas.height); });
+
+let spaceHeld = false;
+window.addEventListener("keydown", e=>{
+  if(e.code === "Space" && !e.repeat){ spaceHeld = true; drawCanvas.style.cursor="grab"; }
+});
+window.addEventListener("keyup", e=>{
+  if(e.code === "Space"){ spaceHeld = false; drawCanvas.style.cursor=""; }
+});
+
+/* ---------------------------------------------------------------
+   8. Tools UI
+--------------------------------------------------------------- */
+$$(".tool[data-tool]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    $$(".tool[data-tool]").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    state.tool = btn.dataset.tool;
+  });
+});
+$("#btnMirrorX").addEventListener("click", ()=>{
+  state.mirrorX = !state.mirrorX;
+  $("#btnMirrorX").classList.toggle("active", state.mirrorX);
+});
+
+const TOOL_KEYS = { p:"pencil", e:"eraser", f:"fill", l:"line", r:"rect", o:"ellipse", i:"eyedrop", h:"pan" };
+window.addEventListener("keydown", e=>{
+  if(document.activeElement && ["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  if(TOOL_KEYS[k]){
+    const t = TOOL_KEYS[k];
+    $$(".tool[data-tool]").forEach(b=>b.classList.toggle("active", b.dataset.tool===t));
+    state.tool = t;
+  }
+  if((e.ctrlKey||e.metaKey) && k==="z"){ e.preventDefault(); e.shiftKey?redo():undo(); }
+  if((e.ctrlKey||e.metaKey) && k==="y"){ e.preventDefault(); redo(); }
+  if((e.ctrlKey||e.metaKey) && k==="s"){ e.preventDefault(); saveProjectFile(); }
+  if((e.ctrlKey||e.metaKey) && k==="n"){ e.preventDefault(); confirmNewProject(); }
+  if(k==="+"||k==="="){ zoomBy(1); }
+  if(k==="-"){ zoomBy(-1); }
+});
+
+/* ---------------------------------------------------------------
+   9. Zoom
+--------------------------------------------------------------- */
+const ZOOM_STEPS = [1,2,3,4,6,8,12,16,24,32,48,64];
+function zoomBy(dir){
+  let i = ZOOM_STEPS.indexOf(state.zoom);
+  if(i === -1){ i = ZOOM_STEPS.findIndex(z=>z>=state.zoom); if(i===-1) i = ZOOM_STEPS.length-1; }
+  i = clamp(i + dir, 0, ZOOM_STEPS.length-1);
+  state.zoom = ZOOM_STEPS[i];
+  layoutStage();
+}
+$("#zoomIn").addEventListener("click", ()=>zoomBy(1));
+$("#zoomOut").addEventListener("click", ()=>zoomBy(-1));
+$("#zoomFit").addEventListener("click", ()=>{
+  const wrap = $("#canvas-wrap");
+  const avail = Math.min((wrap.clientWidth-40)/state.w, (wrap.clientHeight-40)/state.h);
+  let z = Math.floor(avail);
+  z = clamp(z, 1, 64);
+  state.zoom = ZOOM_STEPS.reduce((best,v)=> v<=z ? v : best, 1);
+  layoutStage();
+});
+$("#canvas-wrap").addEventListener("wheel", (e)=>{
+  if(e.ctrlKey || e.metaKey){ e.preventDefault(); zoomBy(e.deltaY<0?1:-1); }
+}, { passive:false });
+
+/* ---------------------------------------------------------------
+   10. Color palette
+--------------------------------------------------------------- */
+const DEFAULT_PALETTE = [
+  "#000000","#1a1a1a","#3a3a3a","#6b6b6b","#9d9d9d","#c9c9c9","#e8e8e8","#ffffff",
+  "#5b2a1f","#8a4a2c","#c07840","#e0a458","#f4d089","#7a3b52","#a8506e","#d97a94",
+  "#ffb454","#ff8b3d","#e8637a","#c73e5a","#5ec8d8","#3a94a8","#7ed99a","#3f9e5f",
+  "#4a6cd4","#2c3e94","#9d6cd9","#6b3fa0","#f2e26b","#d4b83a","#2b2140","#12141a"
+];
+let currentColorHex = "#FFB454";
+
+function buildSwatches(){
+  const wrap = $("#swatches");
+  wrap.innerHTML = "";
+  DEFAULT_PALETTE.forEach(hex=>{
+    const s = document.createElement("button");
+    s.className = "swatch";
+    s.style.background = hex;
+    s.title = hex;
+    s.addEventListener("click", ()=> setColor(hexToRgb(hex)));
+    wrap.appendChild(s);
+  });
+}
+function hexToRgb(hex){
+  hex = hex.replace("#","");
+  if(hex.length===3) hex = hex.split("").map(c=>c+c).join("");
+  const n = parseInt(hex,16);
+  return [(n>>16)&255,(n>>8)&255,n&255];
+}
+function rgbToHex([r,g,b]){
+  return "#"+[r,g,b].map(v=>clamp(Math.round(v),0,255).toString(16).padStart(2,"0")).join("").toUpperCase();
+}
+function setColor(rgb){
+  state.color = [rgb[0],rgb[1],rgb[2],255];
+  currentColorHex = rgbToHex(rgb);
+  $("#colorPreview").style.setProperty("--current-color", currentColorHex);
+  $("#hexInput").value = currentColorHex;
+  $("#nativeColor").value = currentColorHex;
+  pushRecent(currentColorHex);
+}
+function pushRecent(hex){
+  state.recent = state.recent.filter(h=>h!==hex);
+  state.recent.unshift(hex);
+  state.recent = state.recent.slice(0,20);
+  renderRecent();
+}
+function renderRecent(){
+  const wrap = $("#recentColors");
+  wrap.innerHTML = "";
+  state.recent.forEach(hex=>{
+    const s = document.createElement("button");
+    s.className = "swatch"; s.style.background = hex; s.title = hex;
+    s.addEventListener("click", ()=> setColor(hexToRgb(hex)));
+    wrap.appendChild(s);
+  });
+}
+$("#colorPreview").addEventListener("click", ()=> $("#nativeColor").click());
+$("#nativeColor").addEventListener("input", e=> setColor(hexToRgb(e.target.value)));
+$("#hexInput").addEventListener("change", e=>{
+  let v = e.target.value.trim();
+  if(!v.startsWith("#")) v = "#"+v;
+  if(/^#[0-9a-fA-F]{6}$/.test(v)) setColor(hexToRgb(v));
+  else toast("Invalid hex color", "err");
+});
+$("#opacityRange").addEventListener("input", e=>{ state.opacity = +e.target.value; });
+$("#brushSize").addEventListener("input", e=>{ state.brushSize = +e.target.value; });
+
+/* ---------------------------------------------------------------
+   11. Frames strip / management
+--------------------------------------------------------------- */
+function rebuildFramesStrip(){
+  const strip = $("#framesStrip");
+  strip.innerHTML = "";
+  state.frames.forEach((f,i)=>{
+    const cell = document.createElement("div");
+    cell.className = "frame-cell" + (i===state.currentFrame?" active":"");
+    cell.draggable = true;
+    cell.dataset.index = i;
+
+    const thumb = document.createElement("div");
+    thumb.className = "frame-thumb";
+    const c = document.createElement("canvas");
+    c.width = state.w; c.height = state.h;
+    c.getContext("2d").putImageData(new ImageData(f.data, state.w, state.h), 0, 0);
+    thumb.appendChild(c);
+
+    const del = document.createElement("button");
+    del.className = "frame-del"; del.textContent = "×";
+    del.title = "Delete frame";
+    del.addEventListener("click", (ev)=>{ ev.stopPropagation(); deleteFrame(i); });
+    thumb.appendChild(del);
+
+    const label = document.createElement("div");
+    label.className = "frame-label"; label.textContent = "#"+(i+1);
+
+    cell.appendChild(thumb); cell.appendChild(label);
+    cell.addEventListener("click", ()=> selectFrame(i));
+
+    cell.addEventListener("dragstart", e=>{ e.dataTransfer.setData("text/plain", i); });
+    cell.addEventListener("dragover", e=>{ e.preventDefault(); cell.classList.add("dragover"); });
+    cell.addEventListener("dragleave", ()=> cell.classList.remove("dragover"));
+    cell.addEventListener("drop", e=>{
+      e.preventDefault(); cell.classList.remove("dragover");
+      const from = +e.dataTransfer.getData("text/plain");
+      const to = i;
+      if(from===to) return;
+      const [moved] = state.frames.splice(from,1);
+      state.frames.splice(to,0,moved);
+      if(state.currentFrame===from) state.currentFrame = to;
+      rebuildFramesStrip(); redrawAll(); updateStats();
+      scheduleAutosave();
+    });
+
+    strip.appendChild(cell);
+  });
+
+  const add = document.createElement("button");
+  add.className = "add-frame"; add.title = "Add frame";
+  add.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>`;
+  add.addEventListener("click", ()=> addFrame());
+  strip.appendChild(add);
+}
+
+function rebuildFrameThumb(i){
+  const cell = $(`.frame-cell[data-index="${i}"]`);
+  if(!cell) return;
+  const c = cell.querySelector("canvas");
+  c.getContext("2d").putImageData(new ImageData(state.frames[i].data, state.w, state.h), 0, 0);
+}
+
+function selectFrame(i){
+  state.currentFrame = i;
+  redrawAll();
+  rebuildFramesStrip();
+  updateStats();
+}
+function addFrame(){
+  state.frames.splice(state.currentFrame+1, 0, makeBlankFrame(state.w, state.h));
+  state.currentFrame++;
+  rebuildFramesStrip(); redrawAll(); updateStats(); scheduleAutosave();
+}
+function duplicateFrame(){
+  const clone = { data: cloneFrameData(currentFrame().data) };
+  state.frames.splice(state.currentFrame+1, 0, clone);
+  state.currentFrame++;
+  rebuildFramesStrip(); redrawAll(); updateStats(); scheduleAutosave();
+}
+function deleteFrame(i){
+  if(state.frames.length <= 1){ toast("At least one frame is required", "err"); return; }
+  state.frames.splice(i,1);
+  if(state.currentFrame >= state.frames.length) state.currentFrame = state.frames.length-1;
+  rebuildFramesStrip(); redrawAll(); updateStats(); scheduleAutosave();
+}
+$("#btnDupFrame").addEventListener("click", duplicateFrame);
+$("#btnDelFrame").addEventListener("click", ()=> deleteFrame(state.currentFrame));
+
+/* ---------------------------------------------------------------
+   12. Playback + live preview
+--------------------------------------------------------------- */
+let playTimer = null;
+function redrawPreviewStatic(){
+  const f = currentFrame();
+  previewCanvas.width = state.w; previewCanvas.height = state.h;
+  previewCtx.putImageData(new ImageData(f.data, state.w, state.h), 0, 0);
+}
+function togglePlay(){
+  state.playing = !state.playing;
+  $("#btnPlay").innerHTML = state.playing
+    ? `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>`
+    : `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
+  if(state.playing) playLoop();
+  else clearTimeout(playTimer);
+}
+function playLoop(){
+  if(!state.playing) return;
+  let next = state.currentFrame + 1;
+  if(next >= state.frames.length){
+    if(!state.loop){ togglePlay(); return; }
+    next = 0;
+  }
+  state.currentFrame = next;
+  redrawDraw(); redrawOnion(); redrawPreviewStatic();
+  $$(".frame-cell").forEach((c,i)=> c.classList.toggle("active", i===next));
+  updateStats();
+  playTimer = setTimeout(playLoop, 1000/state.fps);
+}
+$("#btnPlay").addEventListener("click", togglePlay);
+$("#fpsInput").addEventListener("change", e=>{ state.fps = clamp(+e.target.value||12,1,60); updateStats(); });
+$("#loopToggle").addEventListener("change", e=>{ state.loop = e.target.checked; });
+window.addEventListener("keydown", e=>{
+  if(document.activeElement && ["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) return;
+  if(e.code === "Enter" || e.code==="KeyK") togglePlay();
+});
+
+/* ---------------------------------------------------------------
+   13. Onion / grid toggles
+--------------------------------------------------------------- */
+$("#onionToggle").addEventListener("change", e=>{ state.onion = e.target.checked; redrawOnion(); $("#btnOnion").classList.toggle("active", state.onion); });
+$("#gridToggle").addEventListener("change", e=>{ state.showGrid = e.target.checked; drawGridOverlay(); $("#btnGrid").classList.toggle("active", state.showGrid); });
+$("#btnOnion").addEventListener("click", ()=>{ $("#onionToggle").checked = !$("#onionToggle").checked; $("#onionToggle").dispatchEvent(new Event("change")); });
+$("#btnGrid").addEventListener("click", ()=>{ $("#gridToggle").checked = !$("#gridToggle").checked; $("#gridToggle").dispatchEvent(new Event("change")); });
+$("#btnUndo").addEventListener("click", undo);
+$("#btnRedo").addEventListener("click", redo);
+
+/* ---------------------------------------------------------------
+   14. Canvas resize
+--------------------------------------------------------------- */
+$("#applyGridSize").addEventListener("click", ()=>{
+  let w = clamp(Math.round(+$("#gridW").value)||32, 4, 512);
+  let h = clamp(Math.round(+$("#gridH").value)||32, 4, 512);
+  $("#gridW").value = w; $("#gridH").value = h;
+  if(w===state.w && h===state.h) return;
+  const newFrames = state.frames.map(f=>{
+    scratch.width = state.w; scratch.height = state.h;
+    scratchCtx.putImageData(new ImageData(f.data, state.w, state.h), 0, 0);
+    const nc = document.createElement("canvas"); nc.width=w; nc.height=h;
+    const nctx = nc.getContext("2d"); nctx.imageSmoothingEnabled=false;
+    nctx.drawImage(scratch, 0, 0);
+    return nctx.getImageData(0,0,w,h).data;
+  });
+  state.w = w; state.h = h;
+  state.frames = newFrames.map(d=>({ data:new Uint8ClampedArray(d) }));
+  history.stack=[]; history.redo=[];
+  layoutStage(); redrawAll(); rebuildFramesStrip(); updateStats();
+  toast(`Canvas resized to ${w}×${h}`, "ok");
+  scheduleAutosave();
+});
+
+/* ---------------------------------------------------------------
+   15. Theme
+--------------------------------------------------------------- */
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("pixelforge-theme", t);
+}
+$("#btnTheme").addEventListener("click", ()=>{
+  const cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  applyTheme(cur);
+});
+applyTheme(localStorage.getItem("pixelforge-theme") || "dark");
+
+/* ---------------------------------------------------------------
+   16. Menus (dropdowns) + mobile panel toggle
+--------------------------------------------------------------- */
+$$(".dropdown").forEach(dd=>{
+  const btn = dd.querySelector("[data-menu-toggle]");
+  btn.addEventListener("click", (e)=>{
+    e.stopPropagation();
+    const willOpen = !dd.classList.contains("open");
+    $$(".dropdown").forEach(d=>d.classList.remove("open"));
+    if(willOpen) dd.classList.add("open");
+  });
+});
+window.addEventListener("click", ()=> $$(".dropdown").forEach(d=>d.classList.remove("open")));
+$("#btnPanelToggle").addEventListener("click", ()=> $("#rightpanel").classList.toggle("open"));
+
+
+/* ---------------------------------------------------------------
+   17. IndexedDB autosave
+--------------------------------------------------------------- */
+let idbPromise = null;
+function openDB(){
+  if(idbPromise) return idbPromise;
+  idbPromise = new Promise((resolve,reject)=>{
+    const req = indexedDB.open("pixelforge-db", 1);
+    req.onupgradeneeded = ()=> req.result.createObjectStore("autosave");
+    req.onsuccess = ()=> resolve(req.result);
+    req.onerror = ()=> reject(req.error);
+  });
+  return idbPromise;
+}
+async function idbSet(key, val){
+  const db = await openDB();
+  return new Promise((res,rej)=>{
+    const tx = db.transaction("autosave","readwrite");
+    tx.objectStore("autosave").put(val, key);
+    tx.oncomplete = ()=>res(); tx.onerror = ()=>rej(tx.error);
+  });
+}
+async function idbGet(key){
+  const db = await openDB();
+  return new Promise((res,rej)=>{
+    const tx = db.transaction("autosave","readonly");
+    const r = tx.objectStore("autosave").get(key);
+    r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error);
+  });
+}
+
+function frameToPNG(frame){
+  scratch.width = state.w; scratch.height = state.h;
+  scratchCtx.clearRect(0,0,state.w,state.h);
+  scratchCtx.putImageData(new ImageData(frame.data, state.w, state.h), 0, 0);
+  return scratch.toDataURL("image/png");
+}
+function serializeProject(){
+  return {
+    version: 1,
+    name: state.projectName,
+    width: state.w, height: state.h, fps: state.fps, loop: state.loop,
+    frames: state.frames.map(f=> frameToPNG(f)),
+    savedAt: Date.now()
+  };
+}
+function pngToFrame(dataURL){
+  return new Promise((resolve,reject)=>{
+    const img = new Image();
+    img.onload = ()=>{
+      scratch.width = state.w; scratch.height = state.h;
+      scratchCtx.clearRect(0,0,state.w,state.h);
+      scratchCtx.drawImage(img,0,0,state.w,state.h);
+      resolve({ data: new Uint8ClampedArray(scratchCtx.getImageData(0,0,state.w,state.h).data) });
+    };
+    img.onerror = reject;
+    img.src = dataURL;
+  });
+}
+
+let autosaveTimer = null;
+function scheduleAutosave(){
+  $("#autosaveInd").textContent = "Saving…";
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(async ()=>{
+    try{
+      await idbSet("current", serializeProject());
+      $("#autosaveInd").textContent = "Autosaved " + new Date().toLocaleTimeString();
+    }catch(err){
+      $("#autosaveInd").textContent = "Autosave failed";
+    }
+  }, 1200);
+}
+
+async function tryRestoreAutosave(){
+  try{
+    const data = await idbGet("current");
+    if(!data) return;
+    showModal({
+      title: "Restore autosaved project?",
+      body: `Found an autosave "${data.name}" (${data.width}×${data.height}, ${data.frames.length} frame${data.frames.length>1?"s":""}) from ${new Date(data.savedAt).toLocaleString()}.`,
+      actions: [
+        { label:"Start fresh", secondary:true, onClick: ()=>{} },
+        { label:"Restore", primary:true, onClick: async ()=>{ await loadProjectData(data); toast("Autosave restored", "ok"); } }
+      ]
+    });
+  }catch(err){ /* IndexedDB unavailable — ignore */ }
+}
+
+async function loadProjectData(data){
+  state.w = data.width; state.h = data.height;
+  state.fps = data.fps || 12; state.loop = data.loop !== false;
+  state.projectName = data.name || "untitled";
+  $("#gridW").value = state.w; $("#gridH").value = state.h;
+  $("#fpsInput").value = state.fps; $("#loopToggle").checked = state.loop;
+  $("#projName").value = state.projectName;
+  const frames = [];
+  for(const png of data.frames) frames.push(await pngToFrame(png));
+  state.frames = frames;
+  state.currentFrame = 0;
+  history.stack=[]; history.redo=[];
+  layoutStage(); redrawAll(); rebuildFramesStrip(); updateStats();
+}
+
+/* ---------------------------------------------------------------
+   18. Project save / load (.pxf file)
+--------------------------------------------------------------- */
+function download(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+}
+function saveProjectFile(){
+  state.projectName = $("#projName").value.trim() || "untitled";
+  const data = serializeProject();
+  const blob = new Blob([JSON.stringify(data)], { type:"application/json" });
+  download(blob, `${state.projectName}.pxf`);
+  toast("Project saved", "ok");
+}
+$("#btnSaveProj").addEventListener("click", saveProjectFile);
+$("#btnLoadProj").addEventListener("click", ()=> $("#fileLoadProj").click());
+$("#fileLoadProj").addEventListener("change", async (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  try{
+    const text = await file.text();
+    const data = JSON.parse(text);
+    await loadProjectData(data);
+    toast(`Loaded "${data.name}"`, "ok");
+  }catch(err){
+    toast("Could not read project file", "err");
+  }
+  e.target.value = "";
+});
+$("#projName").addEventListener("change", e=>{ state.projectName = e.target.value.trim()||"untitled"; scheduleAutosave(); });
+
+function confirmNewProject(){
+  showModal({
+    title:"Start a new project?",
+    body:"Unsaved changes to the current project will be lost from the editor (autosave keeps the last saved snapshot).",
+    actions:[
+      { label:"Cancel", secondary:true, onClick:()=>{} },
+      { label:"New project", primary:true, onClick:()=>{
+        state.projectName = "untitled"; $("#projName").value = "untitled";
+        initProject(32,32); toast("New project created","ok"); scheduleAutosave();
+      }}
+    ]
+  });
+}
+$("#btnNew").addEventListener("click", confirmNewProject);
+
+/* ---------------------------------------------------------------
+   19. Modal helper
+--------------------------------------------------------------- */
+function showModal({title, body, actions}){
+  const overlay = document.createElement("div");
+  overlay.className = "modal-overlay";
+  const modal = document.createElement("div");
+  modal.className = "modal";
+  modal.innerHTML = `<h3>${title}</h3><p style="color:var(--text-dim);font-size:12.5px;line-height:1.5;margin:0;">${body}</p>`;
+  const actionsRow = document.createElement("div");
+  actionsRow.className = "modal-actions";
+  actions.forEach(a=>{
+    const btn = document.createElement("button");
+    btn.className = "tbtn" + (a.primary ? " primary" : "");
+    if(a.secondary) btn.style.cssText = "background:var(--panel-2);border:1px solid var(--line);";
+    btn.textContent = a.label;
+    btn.addEventListener("click", ()=>{ overlay.remove(); a.onClick && a.onClick(); });
+    actionsRow.appendChild(btn);
+  });
+  modal.appendChild(actionsRow);
+  overlay.appendChild(modal);
+  document.body.appendChild(overlay);
+  overlay.addEventListener("click", e=>{ if(e.target===overlay) overlay.remove(); });
+}
+
+/* ---------------------------------------------------------------
+   20. Export progress overlay
+--------------------------------------------------------------- */
+function showExportProgress(label){
+  const overlay = document.createElement("div");
+  overlay.id = "exportOverlay";
+  overlay.innerHTML = `<div class="export-card"><div class="spin"></div>
+    <div class="mono" id="exportLabel" style="font-size:12.5px;">${label}</div>
+    <div class="export-bar"><div class="export-bar-fill" id="exportBarFill"></div></div></div>`;
+  document.body.appendChild(overlay);
+  return {
+    setProgress:(pct,label2)=>{ $("#exportBarFill").style.width = pct+"%"; if(label2) $("#exportLabel").textContent = label2; },
+    close:()=> overlay.remove()
+  };
+}
+
+/* ---------------------------------------------------------------
+   21. Export: PNG sprite sheet
+--------------------------------------------------------------- */
+function exportSpriteSheet(){
+  const n = state.frames.length;
+  const cols = Math.ceil(Math.sqrt(n));
+  const rows = Math.ceil(n/cols);
+  const sheet = document.createElement("canvas");
+  sheet.width = cols*state.w; sheet.height = rows*state.h;
+  const sctx = sheet.getContext("2d");
+  sctx.imageSmoothingEnabled = false;
+  state.frames.forEach((f,i)=>{
+    const cx = (i%cols)*state.w, cy = Math.floor(i/cols)*state.h;
+    sctx.putImageData(new ImageData(f.data,state.w,state.h), cx, cy);
+  });
+  sheet.toBlob(blob=>{
+    download(blob, `${state.projectName}_spritesheet_${cols}x${rows}.png`);
+    toast("Sprite sheet exported", "ok");
+  }, "image/png");
+}
+$("#expPNG").addEventListener("click", exportSpriteSheet);
+
+/* ---------------------------------------------------------------
+   22. Export: GIF (via gifenc from CDN, loaded on demand)
+--------------------------------------------------------------- */
+let gifencMod = null;
+async function loadGifenc(){
+  if(gifencMod) return gifencMod;
+  gifencMod = await import("https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js");
+  return gifencMod;
+}
+async function exportGIF(){
+  const prog = showExportProgress("Loading GIF encoder…");
+  try{
+    const { GIFEncoder, quantize, applyPalette } = await loadGifenc();
+    const gif = GIFEncoder();
+    const delay = Math.round(1000/state.fps);
+    for(let i=0;i<state.frames.length;i++){
+      prog.setProgress(Math.round((i/state.frames.length)*100), `Encoding frame ${i+1}/${state.frames.length}`);
+      const data = state.frames[i].data;
+      const palette = quantize(data, 256, { format:"rgba4444" });
+      const index = applyPalette(data, palette, "rgba4444");
+      gif.writeFrame(index, state.w, state.h, { palette, delay, transparent:true });
+      await new Promise(r=>setTimeout(r,0));
+    }
+    gif.finish();
+    const blob = new Blob([gif.bytes()], { type:"image/gif" });
+    download(blob, `${state.projectName}.gif`);
+    toast("GIF exported", "ok");
+  }catch(err){
+    console.error(err);
+    toast("GIF export failed — check your connection (encoder loads from CDN)", "err");
+  }finally{ prog.close(); }
+}
+$("#expGIF").addEventListener("click", exportGIF);
+
+/* ---------------------------------------------------------------
+   23. Export: WebM / MP4 via MediaRecorder
+--------------------------------------------------------------- */
+function pickMimeType(kind){
+  const candidates = kind==="mp4"
+    ? ["video/mp4;codecs=avc1","video/mp4"]
+    : ["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+  for(const c of candidates){ if(window.MediaRecorder && MediaRecorder.isTypeSupported(c)) return c; }
+  return null;
+}
+async function exportVideo(kind){
+  const mime = pickMimeType(kind);
+  const fallback = kind==="mp4" && !mime;
+  const useMime = mime || pickMimeType("webm");
+  if(!useMime){ toast("Video recording isn't supported in this browser", "err"); return; }
+  if(fallback) toast("MP4 isn't supported by this browser — exporting WebM instead", "");
+
+  const scale = Math.max(1, Math.floor(Math.min(720/state.w, 720/state.h)));
+  const vc = document.createElement("canvas");
+  vc.width = state.w*scale; vc.height = state.h*scale;
+  const vctx = vc.getContext("2d"); vctx.imageSmoothingEnabled = false;
+
+  const stream = vc.captureStream(0);
+  const track = stream.getVideoTracks()[0];
+  const chunks = [];
+  const rec = new MediaRecorder(stream, { mimeType: useMime, videoBitsPerSecond: 8_000_000 });
+  rec.ondataavailable = e=>{ if(e.data.size) chunks.push(e.data); };
+
+  const prog = showExportProgress("Recording animation…");
+  const done = new Promise(resolve=>{ rec.onstop = resolve; });
+  rec.start();
+
+  const frameDur = 1000/state.fps;
+  for(let i=0;i<state.frames.length;i++){
+    prog.setProgress(Math.round((i/state.frames.length)*100), `Frame ${i+1}/${state.frames.length}`);
+    scratch.width = state.w; scratch.height = state.h;
+    scratchCtx.putImageData(new ImageData(state.frames[i].data,state.w,state.h),0,0);
+    vctx.clearRect(0,0,vc.width,vc.height);
+    vctx.drawImage(scratch,0,0,vc.width,vc.height);
+    track.requestFrame && track.requestFrame();
+    await new Promise(r=>setTimeout(r, frameDur));
+  }
+  rec.stop();
+  await done;
+  const blob = new Blob(chunks, { type: useMime.split(";")[0] });
+  const ext = useMime.startsWith("video/mp4") ? "mp4" : "webm";
+  download(blob, `${state.projectName}.${ext}`);
+  prog.close();
+  toast(`${ext.toUpperCase()} exported`, "ok");
+}
+$("#expWEBM").addEventListener("click", ()=> exportVideo("webm"));
+$("#expMP4").addEventListener("click", ()=> exportVideo("mp4"));
+
+/* ---------------------------------------------------------------
+   24. Service worker (PWA / offline)
+--------------------------------------------------------------- */
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    try{
+      const SW_SOURCE = "/* PixelForge service worker \u2014 offline-first app shell cache. */\nconst CACHE = \"pixelforge-v1\";\nconst SHELL = [\"./\"];\n\nself.addEventListener(\"install\", (e) => {\n  e.waitUntil(\n    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())\n  );\n});\n\nself.addEventListener(\"activate\", (e) => {\n  e.waitUntil(\n    caches.keys().then((keys) =>\n      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))\n    ).then(() => self.clients.claim())\n  );\n});\n\nself.addEventListener(\"fetch\", (e) => {\n  const url = new URL(e.request.url);\n  // Never intercept cross-origin requests (e.g. the on-demand GIF encoder CDN import) \u2014\n  // let those go straight to the network so exports keep working.\n  if (url.origin !== self.location.origin) return;\n\n  e.respondWith(\n    caches.match(e.request).then((cached) => {\n      const network = fetch(e.request)\n        .then((res) => {\n          if (res && res.status === 200) {\n            const copy = res.clone();\n            caches.open(CACHE).then((cache) => cache.put(e.request, copy));\n          }\n          return res;\n        })\n        .catch(() => cached);\n      return cached || network;\n    })\n  );\n});\n";
+      const swBlob = new Blob([SW_SOURCE], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(()=>{ /* offline shell unavailable */ });
+    }catch(err){ /* service worker registration unavailable in this context */ }
+  });
+}
+
+/* ---------------------------------------------------------------
+   25. Window resize
+--------------------------------------------------------------- */
+window.addEventListener("resize", ()=>{ drawGridOverlay(); });
+
+/* ---------------------------------------------------------------
+   26. Boot
+--------------------------------------------------------------- */
+buildSwatches();
+setColor(hexToRgb("#FFB454"));
+initProject(32,32);
+updateUndoBtns();
+tryRestoreAutosave();
+
+})();
+
+</script>
+</body>
+</html>
